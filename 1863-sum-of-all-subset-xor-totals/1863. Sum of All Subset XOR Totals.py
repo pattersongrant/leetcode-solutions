@@ -4,18 +4,10 @@ class Solution:
         
         def dfs(i, cur):
             if i == len(nums):
+                self.res += cur
                 return
-            cur.append(nums[i])
-            dfs(i+1,cur)
-            r = 0
-            for n in cur:
-                r ^= n
-            
-            self.res += r
-            cur.pop()
+            dfs(i+1,cur ^ nums[i])
             dfs(i+1,cur)
 
-        dfs(0,[])
-
-        
+        dfs(0,0)
         return self.res
