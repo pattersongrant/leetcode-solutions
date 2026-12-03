@@ -10,7 +10,6 @@ class Solution:
                 right = cache[r][c+1]
                 diag = cache[r+1][c+1]
 
-                cache[r][c] = 0
                 if matrix[r][c] == "1":
                     cache[r][c] = 1 + min(down,right,diag)
                 res = max(res, cache[r][c])
