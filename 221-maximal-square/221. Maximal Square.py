@@ -17,6 +17,6 @@ class Solution:
                 cache[r][c] = 0
                 if matrix[r][c] == "1":
                     cache[r][c] = 1 + min(down,right,diag)
-                self.res = max(self.res, cache[r][c]**2)
+                self.res = max(self.res, cache[r][c])
         
-        return self.res
+        return self.res ** 2
