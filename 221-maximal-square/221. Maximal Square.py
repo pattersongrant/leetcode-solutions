@@ -1,7 +1,6 @@
 class Solution:
     def maximalSquare(self, matrix: list[list[str]]) -> int:
         ROWS, COLS = len(matrix), len(matrix[0])
-        self.res = 0
 
         cache = {}
         def search(r, c):
@@ -19,8 +18,7 @@ class Solution:
             if matrix[r][c] == "1":
                 cache[(r,c)] = 1 + min(down,right,diag)
             
-            self.res = max(self.res, cache[(r,c)] ** 2)
             return cache[(r,c)]
 
         search(0,0)
-        return self.res
+        return max(cache.values()) ** 2
