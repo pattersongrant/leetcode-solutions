@@ -6,11 +6,10 @@ class Solution:
         res = 0
         for r in range(ROWS -1, -1, -1):
             for c in range(COLS -1, -1, -1):
-                down = cache[r+1][c]
-                right = cache[r][c+1]
-                diag = cache[r+1][c+1]
-
                 if matrix[r][c] == "1":
+                    down = cache[r+1][c]
+                    right = cache[r][c+1]
+                    diag = cache[r+1][c+1]
                     cache[r][c] = 1 + min(down,right,diag)
                 res = max(res, cache[r][c])
         
