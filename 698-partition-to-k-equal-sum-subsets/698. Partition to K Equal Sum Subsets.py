@@ -5,7 +5,6 @@ class Solution:
 
         if max(nums) > target or target != sum(nums) // k:
             return False
-        nums.sort(reverse=True)
         def backtrack(i, k, subsetSum):
             if k == 0:
                 return True
@@ -18,6 +17,8 @@ class Solution:
                 if backtrack(j+1,k,subsetSum+nums[j]):
                     return True
                 used[j] = False
+                if subsetSum == 0:
+                    return False
             return False
 
         return backtrack(0, k, 0)
