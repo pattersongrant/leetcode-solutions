@@ -17,7 +17,7 @@ class Solution:
                 if backtrack(j+1,k,subsetSum+nums[j]):
                     return True
                 used[j] = False
-                if subsetSum == 0:
+                if subsetSum == 0 and j == 0:
                     return False
             return False
 
